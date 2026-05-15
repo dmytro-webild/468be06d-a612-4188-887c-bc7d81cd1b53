@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { Halant } from "next/font/google";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import "@/lib/gsap-setup";
+import { ServiceWrapper } from "@/components/ServiceWrapper";
+import Tag from "@/tag/Tag";
+import { getVisualEditScript } from "@/utils/visual-edit-script";
+import { Open_Sans } from "next/font/google";
+
+
+
+export const metadata: Metadata = {
+  title: 'Hotel Ivy | Luxury Hospitality & Historic Elegance',
+  description: 'Experience unparalleled luxury at Hotel Ivy. A landmark hotel offering exceptional service, gourmet dining, and elegant suites in the heart of the city.',
+  openGraph: {
+    "title": "Hotel Ivy | Luxury Hospitality",
+    "description": "Discover the art of refined hospitality at Hotel Ivy.",
+    "siteName": "Hotel Ivy",
+    "type": "website"
+  },
+};
+
+const openSans = Open_Sans({ variable: "--font-open-sans", subsets: ["latin"] });
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <ServiceWrapper>
+        <body className={`${openSans.variable} antialiased`}>
+          <Tag />
+          {children}
+          <script
+              dangerouslySetInnerHTML={{
+                  __html: `${getVisualEditScript()}`
+              }}
+          />
+        </body>
+      </ServiceWrapper>
+    </html>
+  );
+}
